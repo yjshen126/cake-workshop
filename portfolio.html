@@ -1,72 +1,358 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="蛋糕工坊产品展示：一个面向手机的互动蛋糕创作与分享体验。">
-  <title>蛋糕工坊｜产品展示</title>
-  <style>
-    :root{--bg:#fff;--soft:#f7f7f7;--soft-red:#fff3f5;--ink:#111;--muted:#666;--subtle:#999;--line:#ececec;--accent:#ff2442;--accent-dark:#e91838}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;line-height:1.7}a{color:inherit}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-    .navShell{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}.nav{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:16px;font-weight:750}.brandDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:9px;vertical-align:1px}.nav a{text-decoration:none}.navlinks{display:flex;gap:26px;font-size:14px;color:var(--muted)}.navlinks a:hover{color:var(--ink)}
-    .hero{padding:84px 0 76px;background:linear-gradient(180deg,#fff 0%,#fff 62%,#fafafa 100%)}.heroGrid{display:grid;grid-template-columns:1.08fr .92fr;gap:72px;align-items:center}.eyebrow{font-size:13px;color:var(--accent);font-weight:750;letter-spacing:.08em}h1{font-size:clamp(50px,7vw,82px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 26px}.lead{font-size:19px;color:var(--muted);max-width:660px;margin:0 0 30px}.heroNote{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:34px 0 0;max-width:650px}.heroNote div{padding-top:14px;border-top:1px solid var(--line)}.heroNote b{display:block;font-size:14px;margin-bottom:4px}.heroNote span{font-size:12px;color:var(--subtle)}.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:9px;text-decoration:none;font-weight:700;border:1px solid var(--line);transition:.2s ease}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.btn.secondary{background:#fff;color:var(--ink)}.btn.secondary:hover{background:var(--soft)}
-    .previewPanel{background:var(--soft);border-radius:20px;padding:34px 28px}.phone{width:min(340px,100%);margin:auto;background:#101010;border-radius:32px;padding:9px;box-shadow:0 24px 64px rgba(0,0,0,.14)}.phone iframe{width:100%;height:680px;border:0;border-radius:24px;background:white;display:block}.previewCaption{margin:18px auto 0;max-width:340px;font-size:12px;color:var(--subtle);text-align:center}
-    .section{padding:82px 0;border-top:1px solid var(--line)}.sectionHead{display:grid;grid-template-columns:210px 1fr;gap:54px;margin-bottom:46px}.sectionHead h2{font-size:38px;line-height:1.2;margin:0 0 14px;letter-spacing:-.03em}.sectionHead p{margin:0;color:var(--muted);max-width:770px;font-size:16px}
-    .positionIntro{display:grid;grid-template-columns:1.15fr .85fr;gap:22px;margin-bottom:22px}.positionMain{background:var(--soft-red);padding:34px;border-radius:14px}.positionMain h3{font-size:25px;line-height:1.3;margin:0 0 14px;letter-spacing:-.02em}.positionMain p{margin:0;color:#555;max-width:650px}.sceneBox{background:var(--soft);padding:30px;border-radius:14px}.sceneBox h3{font-size:18px;margin:0 0 14px}.sceneList{display:grid;gap:13px}.sceneItem{display:grid;grid-template-columns:78px 1fr;gap:10px;font-size:14px}.sceneItem b{font-size:13px}.sceneItem span{color:var(--muted)}
-    .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);padding:25px 24px;border-radius:12px}.card b{display:block;font-size:17px;margin-bottom:8px}.card p{margin:0;color:var(--muted);font-size:14px}.card .mark{font-size:12px;color:var(--accent);font-weight:750;margin-bottom:16px}
-    .experienceLead{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}.experienceHero{padding:32px;border-radius:14px;background:var(--ink);color:#fff}.experienceHero h3{font-size:26px;margin:0 0 12px}.experienceHero p{margin:0;color:#cfcfcf}.experienceHero strong{color:#fff}.experienceAside{padding:32px;border-radius:14px;background:var(--soft)}.experienceAside h3{font-size:21px;margin:0 0 12px}.experienceAside p{margin:0;color:var(--muted)}.featureGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px}.feature{padding:28px 0;border-top:1px solid var(--line)}.featureTag{font-size:12px;color:var(--accent);font-weight:750;margin-bottom:6px}.feature h3{margin:0 0 9px;font-size:20px}.feature p{margin:0;color:var(--muted);max-width:500px;font-size:14px}
-    .shotsSection{background:#fafafa}.shotsIntro{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:28px}.shotsIntro p{margin:0;color:var(--muted);max-width:720px}.shotGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.shotCard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}.shotCard.wide{grid-column:1/-1}.shotMeta{padding:20px 22px 18px;border-bottom:1px solid var(--line)}.shotMeta .shotNo{font-size:12px;color:var(--accent);font-weight:750}.shotMeta h3{margin:5px 0 6px;font-size:20px}.shotMeta p{margin:0;color:var(--muted);font-size:13px}.shotCanvas{background:#f1f1f1;padding:22px;display:flex;justify-content:center;min-height:600px}.deviceShot{width:min(360px,100%);background:#111;border-radius:28px;padding:8px;box-shadow:0 16px 42px rgba(0,0,0,.12)}.deviceShot iframe{display:block;width:100%;height:640px;border:0;border-radius:21px;background:#fff;pointer-events:none}.shotHint{margin-top:16px;color:var(--subtle);font-size:12px}
-    .flow{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.step{padding:28px 20px;border-right:1px solid var(--line)}.step:last-child{border-right:0}.num{font-size:12px;color:var(--accent);font-weight:750}.step b{display:block;margin:9px 0 7px;font-size:16px}.step p{font-size:13px;color:var(--muted);margin:0}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}.principle{padding:24px 0;border-top:2px solid var(--ink)}.principle b{display:block;font-size:16px;margin-bottom:8px}.principle p{margin:0;font-size:13px;color:var(--muted)}
-    .final{padding:94px 0 108px;text-align:center;background:var(--soft)}.final h2{font-size:42px;margin:0 0 14px;letter-spacing:-.03em}.final p{color:var(--muted);margin:0 0 28px}.footer{padding:26px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:20px}
-    @media(max-width:900px){.heroGrid,.sectionHead,.positionIntro,.experienceLead{grid-template-columns:1fr}.hero{padding-top:54px}.sectionHead{gap:12px}.grid4{grid-template-columns:1fr 1fr}.featureGrid{grid-template-columns:1fr}.shotGrid{grid-template-columns:1fr}.shotCard.wide{grid-column:auto}.flow{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.principles{grid-template-columns:1fr}.phone iframe{height:650px}.navlinks{display:none}.previewPanel{padding:24px}.heroNote{grid-template-columns:repeat(3,1fr)}}
-    @media(max-width:560px){.wrap{width:min(100% - 24px,1120px)}h1{font-size:48px}.lead{font-size:17px}.phone iframe{height:620px}.section{padding:58px 0}.sectionHead h2{font-size:31px}.grid4{grid-template-columns:1fr}.heroNote{grid-template-columns:1fr}.final h2{font-size:34px}.positionMain,.sceneBox,.experienceHero,.experienceAside{padding:24px}.sceneItem{grid-template-columns:70px 1fr}.shotCanvas{padding:12px;min-height:520px}.deviceShot iframe{height:560px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff7e9">
+<title>蛋糕工坊 · 做一块，可以分享的赛博蛋糕</title>
+<style>
+/*Copyright 2018 The ZCOOL KuaiLe Project Authors (https://github.com/googlefonts/zcool-kuaile)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:sweet;src:url(data:font/ttf;base64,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) format("truetype");font-display:swap}
+/*Copyright 2018 The Ma Shan Zheng Project Authors (https://github.com/googlefonts/mashanzheng)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face{font-family:pen;src:url(data:font/ttf;base64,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) format("truetype");font-display:swap}
+
+*{box-sizing:border-box}
+:root{--ink:#542f36;--berry:#be3b59;--p:0;--w:min(390px,32vw,max(326px,45svh));--shift:-21vw}
+body{margin:0;color:var(--ink);font:16px/1.55 "PingFang SC","Microsoft YaHei",sans-serif;background:#fff8eb}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:inherit}
+button{border:0;background:none;padding:0}
+a:hover,button:hover{color:var(--berry)}
+:focus-visible{outline:3px solid #b23d60;outline-offset:4px}
+main{position:relative;background:radial-gradient(ellipse 42% 25% at 84% 18%,#ffe1e7,transparent),radial-gradient(ellipse 44% 33% at 10% 47%,#e0f1d5,transparent),radial-gradient(ellipse 46% 29% at 35% 81%,#ffdacd,transparent),linear-gradient(#fff9ec,#fff6e8 55%,#fff2ed)}
+header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;z-index:3;font-weight:600;font-size:14px}
+header{top:3.5svh}footer{bottom:4svh;justify-content:flex-end}
+.brand{font:25px sweet,sans-serif;display:flex;gap:10px;align-items:center}
+.brand svg{width:36px}
+.stage{position:sticky;top:0;height:100svh;pointer-events:none;z-index:2;display:grid;place-items:center}
+.device{pointer-events:auto;width:var(--w);transform:translateX(calc(var(--shift)*var(--p)));text-align:center}
+.shell{height:min(84svh,820px);min-height:480px;padding:8px;background:linear-gradient(125deg,#fffefa,#ffcfcc 50%,#fffbef);border-radius:42px;box-shadow:0 0 0 1px #d0968270,inset 0 0 0 2px #fff9,0 6px 0 #e4b5ac,0 24px 50px #88483929;transition:box-shadow .3s}
+.shell:hover{box-shadow:0 0 0 1px #d0968270,0 5px 0 #e4b5ac,0 26px 60px #b54d653d}
+iframe{display:block;border:none;width:100%;height:100%;border-radius:34px;background:#f7f3eb}
+#zoom{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);font-size:14px;padding:5px 12px;white-space:nowrap}
+.hero,.story{height:100svh;position:relative;display:flex;align-items:center}
+.hero{margin-top:-100svh}
+.copy{margin-left:7vw;animation:enter .75s both}
+h1,h2{font:clamp(40px,4.8vw,90px)/1.17 sweet,"STYuanti",sans-serif;margin:0;letter-spacing:-.03em}
+strong{color:var(--berry);font-weight:400;position:relative;display:inline-block}
+strong:after{content:"";position:absolute;left:1%;right:2%;bottom:-5%;height:9%;background:#ffa790;border-radius:70% 40% 60% 35%;transform:rotate(-3deg);z-index:-1}
+p{margin:32px 0 0;font-size:clamp(16px,1.33vw,23px);letter-spacing:.05em}
+.hint{position:absolute;left:calc(50% + var(--w)/2 + 2vw);top:36%;width:24vw;text-align:center;transition:opacity .45s;color:#ad3e55;font:clamp(25px,2.5vw,44px) pen,KaiTi,cursive;transform:rotate(7deg)}
+.hint svg{width:72%;display:block;margin:0 0 0 -3%;overflow:visible}
+.hint path{stroke-dasharray:1;animation:draw 1.25s .35s both}
+.played .hint{opacity:0;pointer-events:none;visibility:hidden}
+.down{position:absolute;bottom:5%;left:7%;font-size:29px;animation:bob 3s infinite}
+.story article{margin-left:52%;position:relative;z-index:1}
+h2{font-size:clamp(36px,4.1vw,78px);margin-bottom:4vh}
+.feature{display:flex;align-items:center;gap:18px;width:fit-content;margin:2.5vh 0;font-size:clamp(17px,1.55vw,25px);font-weight:500;letter-spacing:.04em}
+.feature svg{width:2.4em;overflow:visible;transition:transform .4s}
+.feature span{background:linear-gradient(var(--tone),var(--tone)) no-repeat left bottom/0% 36%;transition:background-size .4s}
+.feature:is(:hover,:focus-visible,.active) span{background-size:100% 36%}
+.feature:is(:hover,:focus-visible,.active) svg{transform:rotate(-12deg) scale(1.16)}
+.feature:last-child:is(:hover,:focus-visible,.active) svg{animation:fly 1s}
+.cookie{position:absolute;pointer-events:none;width:clamp(90px,11vw,200px);filter:drop-shadow(0 12px 9px #994a4324);rotate:var(--angle);animation:bob 5s ease-in-out infinite alternate}
+.mint{right:9%;top:10%;--angle:22deg;color:#a9dcba}
+.rose{right:16%;bottom:10%;--angle:-20deg;color:#ff98b0;animation-delay:-3s}
+.peach{left:18%;top:9%;width:8vw;--angle:-16deg;color:#ffc182}
+.berry{right:5%;bottom:13%;--angle:24deg;color:#c8aff2}
+@media(max-width:950px),(max-height:570px){.spark{display:none}}
+.spark{position:absolute;border-radius:10px;pointer-events:none;height:16px;width:6px;rotate:var(--r);background:var(--c)}
+@keyframes enter{from{opacity:0;transform:translateY(18px)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes bob{50%{translate:0 -9px}}
+@keyframes fly{50%{transform:translate(15px,-23px) rotate(12deg)}}
+@media(max-width:950px),(max-height:570px){
+.stage{position:relative;height:auto;padding:0 0 60px}
+.device{width:min(94%,410px);transform:none}
+.shell{height:clamp(580px,83svh,810px);padding:0;border-radius:28px}
+iframe{border-radius:28px}
+main{display:flex;flex-direction:column}
+.hero{order:-1;margin:0;height:auto;padding:92px 0 86px;justify-content:center}
+.copy{margin:0;text-align:center}
+h1{font-size:clamp(31px,7.8vw,52px)}
+h1 br:last-of-type{display:none}
+p{margin-top:16px;font-size:15px}
+.hint{top:auto;bottom:33px;left:50%;width:155px;text-align:right;transform:translateX(-48%) rotate(-6deg);font-size:23px}
+.hint svg{position:absolute;left:-19px;width:62px;top:7px;transform:rotate(-25deg)}
+.mint{right:3%;top:21%;width:16vw;max-width:95px}
+.peach,.down,.berry{display:none}
+.rose{left:4%;bottom:12%;width:15vw;max-width:100px}
+.story{height:auto;padding:66px 0 100px;justify-content:center}
+.story article{margin:0}
+h2{font-size:clamp(28px,8vw,44px)}
+.feature{margin:20px 0}
+}
+body.wide{overflow:hidden}
+.wide .stage{position:fixed;inset:0;z-index:10;background:#fff6ed;height:100dvh;padding:0;pointer-events:auto}
+.wide .device{transform:none;width:min(100%,560px)}
+.wide .shell{height:calc(100dvh - 52px);min-height:0;padding:0;box-shadow:none;border-radius:0}
+.wide iframe{border-radius:0}
+.wide #zoom{position:static;transform:none;height:52px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <div class="navShell"><div class="wrap"><nav class="nav"><div class="brand"><span class="brandDot"></span>蛋糕工坊</div><div class="navlinks"><a href="#position">产品定位</a><a href="#experience">核心体验</a><a href="#screens">实机画面</a><a href="#flow">体验流程</a></div></nav></div></div>
-
-  <header class="hero"><div class="wrap heroGrid"><div><div class="eyebrow">Cake Workshop · 蛋糕工坊</div><h1>做一块蛋糕，<br>把心意藏进去。</h1><p class="lead">一个面向手机的轻量创作工具。用户可以自由设计蛋糕，把文字、手绘内容或照片藏进作品，并通过拆礼盒、切蛋糕等互动完成揭晓，让一块数字蛋糕既能被制作，也能被送出去。</p><div class="actions"><a class="btn primary" href="./" target="_blank" rel="noopener">立即体验</a><a class="btn secondary" href="https://github.com/yjshen126/cake-workshop" target="_blank" rel="noopener">查看 GitHub</a></div><div class="heroNote"><div><b>轻量创作</b><span>不用学习复杂工具也能做出自己的作品</span></div><div><b>情绪表达</b><span>作品里可以真正藏入一句话或一张照片</span></div><div><b>分享传播</b><span>结果不仅能看，还能作为礼物被揭晓和转发</span></div></div></div><div class="previewPanel"><div class="phone" aria-label="蛋糕工坊实时预览"><iframe src="./" title="蛋糕工坊实时预览" loading="lazy"></iframe></div><div class="previewCaption">右侧为真实产品，可直接操作体验</div></div></div></header>
-
-  <section class="section" id="position"><div class="wrap"><div class="sectionHead"><div class="eyebrow">产品定位</div><div><h2>不是模拟烘焙，而是把“做蛋糕”变成一种轻量的数字表达</h2><p>真实蛋糕的价值往往不只在“吃”，而在生日、纪念、祝福和关系表达。蛋糕工坊把这种情绪价值转成可在线完成的创作体验：用户不需要绘画基础，也不需要复杂编辑能力，只要通过几个简单步骤，就可以得到一块有个人选择、有隐藏内容、也有揭晓反馈的数字蛋糕。</p></div></div><div class="positionIntro"><div class="positionMain"><h3>核心任务：让用户愿意亲手做，而不是只生成一张结果图</h3><p>产品保留选择形状、抹奶油、放装饰、藏信息和揭晓这些参与过程。用户的每一步选择都会改变最终作品，因此分享出去的不只是一个模板，而是一份带有个人操作痕迹的内容。互动过程本身就是产品价值的一部分。</p></div><div class="sceneBox"><h3>主要使用场景</h3><div class="sceneList"><div class="sceneItem"><b>送给朋友</b><span>生日、纪念日、鼓励、道歉或日常小惊喜</span></div><div class="sceneItem"><b>做给自己</b><span>把一句想对自己说的话，做成可保存的小作品</span></div><div class="sceneItem"><b>社交分享</b><span>将蛋糕、隐藏信息和揭晓过程转成可传播内容</span></div></div></div></div><div class="grid4"><div class="card"><div class="mark">01 · 低门槛</div><b>几分钟完成一块蛋糕</b><p>通过明确步骤和直接操作，把自由创作控制在容易理解的范围内。</p></div><div class="card"><div class="mark">02 · 个性化</div><b>每一步都留下个人选择</b><p>形状、口味、奶油、装饰、文字和照片共同组成作品。</p></div><div class="card"><div class="mark">03 · 情绪价值</div><b>信息真正藏在蛋糕里</b><p>隐藏内容让“打开”和“切开”具备明确期待感。</p></div><div class="card"><div class="mark">04 · 可传播</div><b>分享的是一次体验</b><p>礼盒、彩纸和切开反馈让静态作品变成完整的揭晓过程。</p></div></div></div></section>
-
-  <section class="section" id="experience"><div class="wrap"><div class="sectionHead"><div class="eyebrow">核心体验</div><div><h2>把“创作感”和“揭晓感”放在同一条体验链路里</h2><p>前半段让用户持续看到自己的蛋糕发生变化，后半段把隐藏信息和切开展示组合起来，让创作结果获得一个明确高潮。完成之后，作品还可以继续保存、查看、再次分享和二次创作。</p></div></div><div class="experienceLead"><div class="experienceHero"><h3>创作时要有掌控感</h3><p>用户能够直接看到操作反馈，随时撤销、恢复、调整大小和视角。重点是保证<strong>每一次点击、拖动和选择都能立即改变当前作品</strong>。</p></div><div class="experienceAside"><h3>完成时要有“值得分享”的一刻</h3><p>如果完成页只展示一张静态图，前面的创作过程很容易失去价值。因此产品把切开蛋糕、隐藏信息揭晓和分享结果做成一个明确的收尾节点。</p></div></div><div class="featureGrid"><div class="feature"><div class="featureTag">自由编辑</div><h3>画布式蛋糕创作</h3><p>在同一块蛋糕上持续修改形状、口味、奶油和装饰，支持触摸操作、撤销恢复、缩放与视角调整。</p></div><div class="feature"><div class="featureTag">降低空白页压力</div><h3>今日灵感</h3><p>当用户没有明确想法时，通过灵感入口提供可以直接开始的方向。</p></div><div class="feature"><div class="featureTag">内容承载</div><h3>把文字或照片藏进蛋糕</h3><p>隐藏信息不是附加文案，而是作品的一部分，等待接收者在揭晓环节看到。</p></div><div class="feature"><div class="featureTag">情绪反馈</div><h3>切开揭晓</h3><p>通过切开动作与内容浮现建立节奏，让接收者不是直接看见结果，而是主动完成揭晓。</p></div><div class="feature"><div class="featureTag">分享产物</div><h3>生成可继续传播的内容</h3><p>完成后生成礼物视频预览与高清图片内容，降低额外编辑成本。</p></div><div class="feature"><div class="featureTag">留存与再创作</div><h3>我的蛋糕柜</h3><p>完成作品保存在当前设备，可再次查看、分享、移除或继续做新变化。</p></div></div></div></section>
-
-  <section class="section shotsSection" id="screens"><div class="wrap"><div class="sectionHead"><div class="eyebrow">实机画面</div><div><h2>把关键交互直接放进作品集，而不是只用文字解释</h2><p>下面不是重新绘制的示意图，而是同一套真实产品页面在不同状态下的只读预览。通过这些实机画面，可以直接看到创作、藏入信息、切开准备、揭晓以及作品管理的界面变化。</p></div></div><div class="shotGrid">
-    <article class="shotCard"><div class="shotMeta"><div class="shotNo">01 · 制作蛋糕</div><h3>先让作品发生明显变化</h3><p>形状、口味、奶油和装饰都直接作用在同一块画布上，用户始终看得到“我刚刚改了什么”。</p></div><div class="shotCanvas"><div class="deviceShot"><iframe id="shot-build" title="制作蛋糕实机画面" src="about:blank"></iframe></div></div></article>
-    <article class="shotCard"><div class="shotMeta"><div class="shotNo">02 · 藏入信息</div><h3>蛋糕同时也是信息载体</h3><p>进入下一步后，用户选择自定义文字、随机惊喜或照片，让作品具备明确的送礼内容。</p></div><div class="shotCanvas"><div class="deviceShot"><iframe id="shot-message" title="藏入信息实机画面" src="about:blank"></iframe></div></div></article>
-    <article class="shotCard"><div class="shotMeta"><div class="shotNo">03 · 准备切开</div><h3>用动作替代“点击查看答案”</h3><p>隐藏内容不会直接弹出，而是要求用户沿引导完成切开动作，给揭晓增加一个可感知的过程。</p></div><div class="shotCanvas"><div class="deviceShot"><iframe id="shot-cut" title="准备切开实机画面" src="about:blank"></iframe></div></div></article>
-    <article class="shotCard"><div class="shotMeta"><div class="shotNo">04 · 切开揭晓</div><h3>切面与隐藏心意一起出现</h3><p>切开后蛋糕分离，隐藏文字同步浮现，形成整个体验中最重要的情绪反馈。</p></div><div class="shotCanvas"><div class="deviceShot"><iframe id="shot-reveal" title="切开揭晓实机画面" src="about:blank"></iframe></div></div></article>
-    <article class="shotCard wide"><div class="shotMeta"><div class="shotNo">05 · 蛋糕柜</div><h3>完成之后还有作品管理入口</h3><p>通过蛋糕柜承接已完成作品，支持再次查看、分享、移除和二次创作，避免产品只停留在一次性生成。</p></div><div class="shotCanvas"><div class="deviceShot"><iframe id="shot-cabinet" title="蛋糕柜实机画面" src="about:blank"></iframe></div></div></article>
-  </div><div class="shotHint">实机画面为只读预览；页面顶部的“立即体验”可打开完整可操作版本。</div></div></section>
-
-  <section class="section" id="flow"><div class="wrap"><div class="sectionHead"><div class="eyebrow">体验流程</div><div><h2>五个连续步骤，把创作自然推进到分享</h2><p>主流程始终围绕同一块蛋糕展开，每一步只增加一个新的创作决策，让复杂度逐步出现，而不是一次性全部暴露。</p></div></div><div class="flow"><div class="step"><span class="num">01</span><b>选择蛋糕</b><p>确定形状与基础风格。</p></div><div class="step"><span class="num">02</span><b>添加奶油</b><p>选择口味与表面效果。</p></div><div class="step"><span class="num">03</span><b>自由装饰</b><p>添加水果和装饰并调整画面。</p></div><div class="step"><span class="num">04</span><b>藏入信息</b><p>加入文字、手绘或照片。</p></div><div class="step"><span class="num">05</span><b>揭晓分享</b><p>切开蛋糕并生成可传播结果。</p></div></div><div class="principles"><div class="principle"><b>先看到结果，再继续操作</b><p>每一步都尽快给用户视觉反馈，让创作持续有进展感。</p></div><div class="principle"><b>减少说明，强化直接操作</b><p>优先用按钮、画布和即时反馈表达功能。</p></div><div class="principle"><b>把高潮留在完成之后</b><p>完成不是流程结束，而是进入揭晓和分享的关键节点。</p></div></div></div></section>
-
-  <section class="final"><div class="wrap"><h2>亲手做一块。</h2><p>无需安装，打开网页即可在手机或电脑浏览器中体验。</p><a class="btn primary" href="./" target="_blank" rel="noopener">打开蛋糕工坊</a></div></section>
-  <footer class="wrap footer"><span>Cake Workshop · 蛋糕工坊</span><span>© 2026 Yujie Shen</span></footer>
-
-  <script>
-  (async function(){
-    const draftKey='cake-note-studio-v4', coachKey='cake-tool-drawer-coach';
-    let oldDraft=null,oldCoach=null;
-    try{oldDraft=localStorage.getItem(draftKey);oldCoach=localStorage.getItem(coachKey);localStorage.setItem(coachKey,'seen');}catch(_){ }
-    const base={version:4,messageMode:null,shape:'heart',flavor:'strawberry',lace:'shell',coat:'#efb4bd',strokes:[{kind:'rosette',color:'#fff5df',size:21,points:[{x:-125,y:-70},{x:118,y:-74},{x:-110,y:82},{x:112,y:80}]}],toppings:[{kind:'strawberry',x:-52,y:-36,size:34,rot:-.08},{kind:'flower',x:54,y:-44,size:28,rot:.08},{kind:'blueberry',x:8,y:46,size:27,rot:0},{kind:'mint',x:82,y:48,size:25,rot:.12}],message:'',photo:'',step:0};
-    const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-    function state(overrides){return Object.assign(JSON.parse(JSON.stringify(base)),overrides||{});}
-    function loadFrame(id,s,after){return new Promise(resolve=>{
-      const frame=document.getElementById(id);if(!frame){resolve();return;}
-      try{localStorage.setItem(draftKey,JSON.stringify(s));}catch(_){ }
-      frame.onload=async()=>{try{const w=frame.contentWindow;w.addEventListener('pagehide',e=>e.stopImmediatePropagation(),true);if(after)await after(w,frame);}catch(_){ }resolve();};
-      frame.src='./?portfolio-preview='+encodeURIComponent(id)+'&t='+Date.now();
-    });}
-    async function goToCut(w){const b=w.document.getElementById('nextBtn');if(b)b.click();await sleep(180);}
-    async function performCut(w){const c=w.document.getElementById('cakeCanvas');if(!c)return;const r=c.getBoundingClientRect();const map=(x,y)=>({x:r.left+x/720*r.width,y:r.top+y/680*r.height});const a=map(226,197),z=map(494,396),pid=27;const pe=(type,x,y,buttons)=>new w.PointerEvent(type,{bubbles:true,cancelable:true,pointerId:pid,pointerType:'mouse',isPrimary:true,clientX:x,clientY:y,buttons:buttons});c.dispatchEvent(pe('pointerdown',a.x,a.y,1));for(let i=1;i<=14;i++){const t=i/14;w.dispatchEvent(pe('pointermove',a.x+(z.x-a.x)*t,a.y+(z.y-a.y)*t,1));await sleep(16);}w.dispatchEvent(pe('pointerup',z.x,z.y,0));await sleep(900);}
-    await loadFrame('shot-build',state({step:0}));
-    await loadFrame('shot-message',state({step:1,messageMode:'custom',message:'祝你开心，在数不尽的明天！'}));
-    await loadFrame('shot-cut',state({step:1,messageMode:'custom',message:'祝你开心，在数不尽的明天！'}),async w=>{await goToCut(w);});
-    await loadFrame('shot-reveal',state({step:1,messageMode:'custom',message:'祝你开心，在数不尽的明天！'}),async w=>{await goToCut(w);await performCut(w);});
-    await loadFrame('shot-cabinet',state({step:0}),async w=>{await sleep(160);const b=w.document.getElementById('cabinetBtn');if(b)b.click();await sleep(120);});
-    try{if(oldDraft===null)localStorage.removeItem(draftKey);else localStorage.setItem(draftKey,oldDraft);if(oldCoach===null)localStorage.removeItem(coachKey);else localStorage.setItem(coachKey,oldCoach);}catch(_){ }
-  })();
-  </script>
-</body>
-</html>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="glaze" x2="0" y2="1"><stop stop-color="white" stop-opacity=".72"/><stop offset=".5" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#9c3942" stop-opacity=".24"/></linearGradient>
+<g id="mac">
+<rect x="12" y="35" width="116" height="35" rx="17" fill="currentColor"/>
+<rect x="13" y="42" width="114" height="21" rx="10" fill="#fff9e7"/>
+<path id="biscuit" d="M8 43C9-8 131-8 132 43Q129 51 120 48Q113 53 104 49Q98 53 90 50Q76 54 69 50Q61 54 53 50Q40 53 35 49Q26 53 20 48Q9 51 8 43" fill="currentColor"/>
+<use href="#biscuit" transform="translate(0 107) scale(1 -1)"/>
+<path d="M8 43C9-8 131-8 132 43Q69 51 8 43M8 64C9 115 131 115 132 64Q69 73 8 64" fill="url(#glaze)"/>
+<path d="M28 26q10-10 27-10" fill="none" stroke="white" stroke-opacity=".58" stroke-width="6" stroke-linecap="round"/>
+</g></defs></svg>
+<main id="top">
+<header><a class="brand" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#f79ba8" d="M3 18h34v18H3z"/><path fill="#ffda91" d="M3 28h34v4H3z"/><path fill="#fff" stroke="#82434c" stroke-width="1.6" d="M3 18Q4 12 19 12T37 18Q37 28 30 21Q24 29 19 21Q14 28 10 21Q2 28 3 18Z"/><circle cx="20" cy="10" r="5" fill="#e44964"/><path d="M20 8q1-6 7-6" stroke="#67895e" stroke-width="2" fill="none"/></svg>蛋糕工坊</a><a href="https://github.com/yjshen126/cake-workshop" target="_blank" rel="noopener">GitHub ↗</a></header>
+<div class="stage"><div class="device"><div class="shell"><iframe title="蛋糕工坊原版试玩" src="./" allow="web-share; fullscreen"></iframe></div><button id="zoom" aria-pressed="false">全屏体验 ↗</button></div></div>
+<section class="hero">
+<svg class="cookie mint" aria-hidden="true" viewBox="0 0 140 108"><use href="#mac"/></svg><svg class="cookie peach" aria-hidden="true" viewBox="0 0 140 108"><use href="#mac"/></svg><svg class="cookie rose" aria-hidden="true" viewBox="0 0 140 108"><use href="#mac"/></svg>
+<div class="copy"><h1>做一块，<br>可以分享的<br><strong>赛博蛋糕</strong></h1><p>一份可以亲手制作的数字礼物。</p></div>
+<button class="hint">点这里试玩！<svg viewBox="0 0 200 88" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M193 5C157 91 81 51 118 24S133 100 6 65M24 48L5 65 25 82"/></svg></button>
+<a class="down" href="#flow" aria-label="查看亮点">↓</a>
+</section>
+<section class="story" id="flow"><div style="position:absolute;top:0" aria-hidden="true"><i id="position"></i><i id="experience"></i><i id="screens"></i></div>
+<svg class="cookie berry" aria-hidden="true" viewBox="0 0 140 108"><use href="#mac"/></svg>
+<article><h2>不止是一块蛋糕。</h2>
+<div class="feature" tabindex="0" style="--tone:#ffd4df"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#643b42" stroke-width="2" stroke-linejoin="round" fill="var(--tone)"><path d="M8 22h32v17H8z M8 23Q8 15 24 15T40 23Q37 31 32 24Q28 33 23 24Q18 31 15 24Q10 30 8 23 M24 15V7m-4 5 4-5 4 5M8 33h32"/></svg><span>自由装饰，亲手制作</span></div>
+<div class="feature" tabindex="0" style="--tone:#ccead0"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#643b42" stroke-width="2" stroke-linejoin="round" fill="var(--tone)"><path d="M5 11h38v27H5z M5 11l19 15 19-15 M7 36l12-14m10 0 12 14"/></svg><span>文字与照片，藏进心意</span></div>
+<div class="feature" tabindex="0" style="--tone:#ffdda3"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#643b42" stroke-width="2" stroke-linejoin="round" fill="var(--tone)"><path d="M9 36l9-13L39 5q5 14-16 24l-8 12z M18 23l5 6 M7 11v10m-5-5h10"/></svg><span>亲手切开，揭晓惊喜</span></div>
+<div class="feature" tabindex="0" style="--tone:#e2d5fb"><svg viewBox="0 0 48 48" aria-hidden="true" stroke="#643b42" stroke-width="2" stroke-linejoin="round" fill="var(--tone)"><path d="M3 20L44 5 31 42 21 29 14 36 14 25z M14 25L44 5 21 29"/></svg><span>导出分享，传递心意</span></div>
+</article></section>
+<footer><a href="https://github.com/yjshen126/cake-workshop" target="_blank" rel="noopener">GitHub ↗</a></footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),frame=$('iframe'),zoom=$('#zoom'),hint=$('.hint'),body=document.body;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:950px),(max-height:570px)');
+const motion=()=>reduced.matches?'instant':'smooth';
+function paint(){
+ const h=$('.hero').offsetHeight,p=Math.max(0,Math.min(1,scrollY/h));
+ body.style.setProperty('--p',reduced.matches?Math.round(p):p*p*(3-2*p));
+ if(!small.matches&&!reduced.matches){
+ $('.copy').style.opacity=Math.max(0,1-p*3);
+ $('article').style.opacity=Math.min(1,Math.max(0,p*2-.42));
+ }else $('.copy').style.opacity=$('article').style.opacity=1;
+}
+addEventListener('scroll',paint,{passive:true});addEventListener('resize',paint);reduced.onchange=paint;paint();
+function played(){body.classList.add('played')}
+function connect(){
+ const doc=frame.contentDocument;
+ if(!doc)return;
+ if(doc.head&&doc.querySelector('.masthead')&&!doc.getElementById('preview-inset')){
+ const css=doc.createElement('style');
+ css.id='preview-inset';
+ css.textContent='@media(max-width:700px){:root{--header:70px}.masthead{padding-top:18px}}';
+ doc.head.append(css)
+ }
+ doc.addEventListener('pointerdown',played,{once:true});
+ doc.addEventListener('keydown',escapeWide);
+}
+function escapeWide(e){if(e.key==='Escape'&&body.classList.contains('wide')&&!frame.contentDocument?.querySelector('dialog[open]')) zoom.click()}
+frame.onload=connect;if(frame.contentDocument?.readyState==='complete')connect();addEventListener('keydown',escapeWide);
+hint.onclick=()=>{played();frame.focus({preventScroll:true});$('.stage').scrollIntoView({behavior:motion()})};
+$('.down').onclick=e=>{e.preventDefault();$('.story').scrollIntoView({behavior:motion()})};
+zoom.onclick=()=>{
+ const wide=body.classList.toggle('wide');
+ zoom.textContent=wide?'退出全屏 ×':'全屏体验 ↗';
+ zoom.setAttribute('aria-pressed',wide);
+ document.querySelectorAll('header,section,footer').forEach(el=>el.inert=wide);
+ played()
+};
+document.querySelectorAll('.feature').forEach((el,i)=>{
+ el.onclick=()=>el.focus({preventScroll:true});
+ if(!reduced.matches)new IntersectionObserver(([e],observer)=>{
+ if(e.isIntersecting){el.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:420,delay:i*75,fill:'backwards'});observer.disconnect()}
+ }).observe(el)
+});
+if(!small.matches)for(const [i,[x,y]] of [[9,25],[28,16],[22,80],[86,67],[93,33],[72,20],[8,71],[79,89],[30,73],[89,78],[75,64],[6,47]].entries()){
+ const dot=document.createElement('i');dot.className='spark';
+ dot.style.cssText='left:'+x+'%;top:'+y+'%;--r:'+i*73+'deg;--c:'+['#ffa2ad','#eabe77','#9cc9ab','#bca7df'][i%4];
+ $('.hero').prepend(dot)
+}
+</script>
+</body></html>
