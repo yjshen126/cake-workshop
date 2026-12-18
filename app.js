@@ -46,10 +46,36 @@
   function heading(k,title,body){return `<h1>${title}</h1><p class="intro">${body}</p>`;}
   function palette(){return `<div class="palette">${COLORS.map(([n,c])=>`<button class="swatch ${c===cream?'selected':''}" data-color="${c}" aria-label="${n}奶油" aria-pressed="${c===cream}" style="--swatch:${c}"><i></i><small>${n}</small></button>`).join('')}</div>`;}
   const bagIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l2 5-5 8v3h-4v-3L5 8Z"/><path d="M10 19h4v2h-4"/></svg>';
-  const eraserIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 16 8-10 5 4-8 10H8l-4-3 3-4"/><path d="M12 20h8"/></svg>';
+  // Taro studio controls
+  function icon(path){
+    return '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
+  }
+  function shapePreview(k,p){
+    const color={round:'#ffe4c6',heart:'#ffaabd',flower:'#ffdb8c',cloud:'#fff1e6',square:'#d3e59f'}[k];
+    const id='sponge-'+k;
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0.4" y2="1"><stop stop-color="'+tint(color,19)+'"/><stop offset="1" stop-color="'+color+'"/></linearGradient></defs><g transform="scale(1 .78)">'+
+      Array.from({length:10},(_,i)=>'<path transform="translate(0 '+(13-i)+')" fill="'+tint(color,-44+i*3)+'" d="'+p+'"/>').join('')+
+      '<path transform="translate(0 3)" stroke="#ffffffa0" stroke-width=".8" fill="url(#'+id+')" d="'+p+'"/></g></svg>';
+  }
+  document.body.classList.add('taro');
+  const historyBar=document.querySelector('.history-tools');
+  document.querySelector('.step-footer').prepend(historyBar);
+  const paths={
+    undoBtn:'M9 4 3 10l6 6M4 10h11a5 5 0 0 1 0 10h-3',
+    redoBtn:'m15 4 6 6-6 6M20 10H9a5 5 0 0 0 0 10h3',
+    resetBtn:'M20 10a8 8 0 1 1-8-6h5m-4-3 4 3-4 4',
+    drawerClose:'m5 9 7 7 7-7',resetView:'M4 9V5h5m6 0h5v4m0 6v4h-5m-6 0H4v-4',
+    zoomOut:'M5 12h14',zoomIn:'M5 12h14M12 5v14'
+  };
+  for(const [id,path] of Object.entries(paths))$(id).innerHTML=icon(path);
+  $('resetView').setAttribute('aria-label','复位视角和缩放');
+  $('prevBtn').innerHTML=icon('M20 12H4m7-7-7 7 7 7')+'上一步';
+  document.querySelector('.wordmark svg').outerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="sugar"><stop stop-color="#e39c75"/><stop offset=".4" stop-color="#ffe7c4"/><stop offset="1" stop-color="#ce8059"/></linearGradient></defs><rect x="4" y="16" width="32" height="21" rx="8" fill="url(#sugar)"/><rect x="4" y="24" width="32" height="5" rx="2" fill="#ff9199"/><ellipse cx="20" cy="17" rx="16" ry="7" fill="#fff9eb"/><path d="M14 10Q19-5 26 9Q28 17 20 17T14 10" fill="#ff737e"/><path d="M18 9v1m5-1v1m-3 2v1" stroke="#fff" stroke-width="1.5"/></svg>';
+  const eraserIcon=icon('M5 18 3 16q-1-1 0-2L13 3q1-1 2 0l6 5q1 1 0 2L12 20H7Zm2-8 9 6M8 20h13');
+
   let drawerSection='cake',drawerOpen=false,lastTool='pipe';
   function renderCanvasTools(){const box=$('canvasTools');box.innerHTML=state.step===0?`<button class="canvas-tool ${tool==='erase'?'active':''}" data-canvas-tool="erase" aria-label="橡皮擦：擦掉奶油或装饰" title="橡皮擦">${eraserIcon}</button>`:'';}
-  function renderDrawer(){const tabs=[['cake','蛋糕'],['cream','奶油'],['decorate','装饰']];$('drawerTabs').innerHTML=tabs.map(([k,n])=>`<button class="drawer-tab ${drawerSection===k?'active':''}" data-drawer-section="${k}">${n}</button>`).join('');const panel=$('drawerContent');if(drawerSection==='cake')panel.innerHTML=`<div class="field-label">形状</div><div class="shape-options">${Object.entries(SHAPES).map(([k,[n,p]])=>`<button class="shape-option ${k===state.shape?'selected':''}" data-shape="${k}" aria-label="${n}蛋糕胚" aria-pressed="${k===state.shape}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${p}"/></svg><small>${n}</small></button>`).join('')}</div><div class="field-label">口味</div><div class="flavors">${Object.entries(FLAVORS).map(([k,[n]])=>`<button class="flavor ${k===state.flavor?'selected':''}" data-flavor="${k}">${n}</button>`).join('')}</div>`;if(drawerSection==='cream')panel.innerHTML=`<div class="field-label">奶油颜色</div>${palette()}<div class="tool-options"><button class="tool-option ${tool==='pipe'?'selected':''}" data-tool="pipe">〰 挤奶油</button><button class="tool-option ${tool==='rosette'?'selected':''}" data-tool="rosette">✿ 挤奶油花</button></div><div class="cream-actions"><button id="coatBtn">铺满奶油</button><button id="rimBtn">沿边缘挤花</button></div><label class="tool-line">粗细 <input id="brushSize" aria-label="奶油粗细" type="range" min="12" max="44" value="${size}"></label>`;if(drawerSection==='decorate')panel.innerHTML=`<div class="toppings">${Object.entries(TOPPINGS).map(([k,n])=>`<button class="topping ${tool==='place'&&k===topping?'selected':''}" data-topping="${k}" aria-pressed="${tool==='place'&&k===topping}"><canvas width="96" height="96" data-icon="${k}" aria-hidden="true"></canvas><small>${n}</small></button>`).join('')}</div>`;if(drawerSection==='cream')panel.insertAdjacentHTML('afterbegin',`<div class="field-label">奶油花边</div><div class="design-options"><button data-lace="none" class="${state.lace==='none'?'selected':''}">简约</button><button data-lace="shell" class="${(state.lace||'shell')==='shell'?'selected':''}">贝壳裱花</button><button data-lace="swag" class="${state.lace==='swag'?'selected':''}">复古垂花</button></div>`);panel.querySelectorAll('[data-icon]').forEach(el=>{const c=el.getContext('2d');c.translate(48,54);drawTopping(c,{kind:el.dataset.icon,size:27,rot:0},false);});}
+  function renderDrawer(){const tabs=[['cake','蛋糕'],['cream','奶油'],['decorate','装饰']];$('drawerTabs').innerHTML=tabs.map(([k,n])=>`<button class="drawer-tab ${drawerSection===k?'active':''}" data-drawer-section="${k}">${n}</button>`).join('');const panel=$('drawerContent');if(drawerSection==='cake')panel.innerHTML=`<div class="field-label">形状</div><div class="shape-options">${Object.entries(SHAPES).map(([k,[n,p]])=>`<button class="shape-option ${k===state.shape?'selected':''}" data-shape="${k}" aria-label="${n}蛋糕胚" aria-pressed="${k===state.shape}">${shapePreview(k,p)}<small>${n}</small></button>`).join('')}</div><div class="field-label">口味</div><div class="flavors">${Object.entries(FLAVORS).map(([k,[n]])=>`<button class="flavor ${k===state.flavor?'selected':''}" data-flavor="${k}">${n}</button>`).join('')}</div>`;if(drawerSection==='cream')panel.innerHTML=`<div class="field-label">奶油颜色</div>${palette()}<div class="tool-options"><button class="tool-option ${tool==='pipe'?'selected':''}" data-tool="pipe">〰 挤奶油</button><button class="tool-option ${tool==='rosette'?'selected':''}" data-tool="rosette">✿ 挤奶油花</button></div><div class="cream-actions"><button id="coatBtn">铺满奶油</button><button id="rimBtn">沿边缘挤花</button></div><label class="tool-line">粗细 <input id="brushSize" aria-label="奶油粗细" type="range" min="12" max="44" value="${size}"></label>`;if(drawerSection==='decorate')panel.innerHTML=`<div class="toppings">${Object.entries(TOPPINGS).map(([k,n])=>`<button class="topping ${tool==='place'&&k===topping?'selected':''}" data-topping="${k}" aria-pressed="${tool==='place'&&k===topping}"><canvas width="96" height="96" data-icon="${k}" aria-hidden="true"></canvas><small>${n}</small></button>`).join('')}</div>`;if(drawerSection==='cream')panel.insertAdjacentHTML('afterbegin',`<div class="field-label">奶油花边</div><div class="design-options"><button data-lace="none" class="${state.lace==='none'?'selected':''}">简约</button><button data-lace="shell" class="${(state.lace||'shell')==='shell'?'selected':''}">贝壳裱花</button><button data-lace="swag" class="${state.lace==='swag'?'selected':''}">复古垂花</button></div>`);panel.querySelectorAll('[data-icon]').forEach(el=>{const c=el.getContext('2d');c.translate(48,54);drawTopping(c,{kind:el.dataset.icon,size:27,rot:0},false);});}
   function setDrawer(open){drawerOpen=open&&state.step===0;$('toolDrawer').classList.toggle('open',drawerOpen);document.body.classList.toggle('drawer-open',drawerOpen);$('toolDrawer').setAttribute('aria-hidden',String(!drawerOpen));$('drawerToggle').setAttribute('aria-expanded',String(drawerOpen));$('drawerToggle').querySelector('span').textContent=drawerOpen?'⌄':'⌃';if(drawerOpen)dismissCoach();fitUntil=performance.now()+360;fitCanvas();}
   function dismissCoach(){if(!$('drawerCoach').hidden){$('drawerCoach').hidden=true;try{localStorage.setItem('cake-tool-drawer-coach','seen');}catch(_){}}}
   function renderUI(){
@@ -60,7 +86,7 @@
     document.body.classList.toggle('is-building',state.step===0);
     document.body.classList.toggle('is-cutting',state.step===2);
     document.body.classList.toggle('cut-complete',state.step===2&&cutComplete);
-    if(state.step!==0)document.body.classList.remove('drawer-open');
+    historyBar.hidden=state.step!==0; setDrawer(state.step===0 && !drawerFolded);
     if(state.step!==0)$('drawerCoach').hidden=true;
     $('prevBtn').disabled=state.step===0;
     $('drawerToggle').hidden=state.step!==0;
@@ -68,16 +94,19 @@
     $('viewControls').hidden=state.step!==0;
     $('inspirationBtn').hidden=state.step!==0;
     $('nextBtn').disabled=state.step===2&&!cutComplete;
-    $('nextBtn').innerHTML=state.step===2?(cutComplete?'去导出 <span>↗</span>':'切开蛋糕后继续'):state.step===1?'去切开蛋糕 <span>→</span>':'下一步 <span>→</span>';
+    $('nextBtn').innerHTML=state.step===2?(cutComplete?'去导出 ' +icon('M5 19 19 5M6 5h13v13')+'':'切开蛋糕后继续'):state.step===1?'去切开蛋糕 ' +icon('M3 12h17m-7-7 7 7-7 7')+'':'下一步 ' +icon('M3 12h17m-7-7 7 7-7 7')+'';
     $('cutBubble').hidden=state.step!==2||cutComplete;
     $('giftOpenBtn').hidden=true;
     renderCanvasTools();renderDrawer();syncHistory();
     panel.querySelectorAll('[data-icon]').forEach(el=>{const c=el.getContext('2d');c.translate(48,54);drawTopping(c,{kind:el.dataset.icon,size:27,rot:0},false);});
   }
-  $('drawerToggle').onclick=()=>setDrawer(!drawerOpen);$('drawerClose').onclick=()=>setDrawer(false);$('dismissCoach').onclick=dismissCoach;
-  document.addEventListener('pointerdown',e=>{if(!drawerOpen||state.step!==0)return;if(e.target.closest('#toolDrawer,#drawerToggle,#drawerCoach,dialog'))return;setDrawer(false);},true);
-  $('drawerTabs').onclick=e=>{const b=e.target.closest('[data-drawer-section]');if(!b)return;drawerSection=b.dataset.drawerSection;renderDrawer();};
-  $('canvasTools').onclick=e=>{const b=e.target.closest('[data-canvas-tool]');if(!b)return;if(tool==='erase')tool=lastTool;else{lastTool=tool;tool='erase';}setDrawer(false);renderCanvasTools();draw();};
+  let drawerFolded=false;
+  $('drawerToggle').onclick=()=>{drawerFolded=false;setDrawer(true)};
+  $('drawerClose').onclick=()=>{drawerFolded=true;setDrawer(false)};
+  $('dismissCoach').onclick=dismissCoach;
+
+  $('drawerTabs').onclick=e=>{const b=e.target.closest('[data-drawer-section]');if(!b)return;drawerSection=b.dataset.drawerSection;renderDrawer();$('drawerContent').scrollTop=0;};
+  $('canvasTools').onclick=e=>{const b=e.target.closest('[data-canvas-tool]');if(!b)return;if(tool==='erase')tool=lastTool;else{lastTool=tool;tool='erase';}renderCanvasTools();draw();};
   function handleAction(e){
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.shape){remember();state.shape=b.dataset.shape;renderDrawer();changed();}
@@ -85,7 +114,7 @@
     
     if(b.dataset.lace){remember();state.lace=b.dataset.lace;renderDrawer();changed();}
     if(b.dataset.color){cream=b.dataset.color;renderDrawer();}
-    if(b.dataset.tool){tool=b.dataset.tool;lastTool=tool;renderDrawer();renderCanvasTools();setDrawer(false);}
+    if(b.dataset.tool){tool=b.dataset.tool;lastTool=tool;renderDrawer();renderCanvasTools();}
     if(b.dataset.topping){topping=b.dataset.topping;tool='place';lastTool=tool;renderDrawer();renderCanvasTools();setDrawer(true);}
     if(b.id==='coatBtn'){remember();state.coat=cream;changed();toast('奶油铺好了');}
     if(b.id==='rimBtn'){if(state.strokes.length>=480){toast('装饰已经很多了，先擦掉一些吧');return;}remember();const points=outline(state.shape);const step=Math.max(1,Math.floor(points.length/34));for(let i=0;i<points.length;i+=step){const p=points[i];state.strokes.push({kind:'rosette',color:cream,size:21,points:[{x:p.x*.90,y:p.y*.90}]});}changed();}
@@ -106,7 +135,7 @@
   $('nextBtn').onclick=()=>{if(state.step===0){setStep(1);return;}if(state.step===1&&!state.messageMode){toast('先选择一句话、惊喜或照片');return;}if(state.step===1&&state.messageMode==='custom'&&!state.message.trim()){toast('先写一句想放进蛋糕里的话');return;}if(state.step===1&&state.messageMode==='photo'&&!state.photo){toast('先选择一张想放进蛋糕里的照片');return;}if(state.step===1){setStep(2);return;}if(state.step===2&&!cutComplete){toast('沿虚线把蛋糕切开，再去导出');return;}openExport();};
   $('undoBtn').onclick=undo;$('redoBtn').onclick=redo;
   document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName)||$('previewDialog').open)return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();e.shiftKey?redo():undo();}});
-  $('resetBtn').onclick=()=>$('resetDialog').showModal();$('cancelReset').onclick=()=>$('resetDialog').close();$('confirmReset').onclick=()=>{state=blank();activeWorkId=null;viewZoom=1;viewTilt=.72;syncViewControls();history=[];future=[];textSnapshot=null;tool='pipe';lastTool='pipe';cream=COLORS[0][1];resetCut();$('resetDialog').close();renderUI();changed();};
+  $('resetBtn').onclick=()=>$('resetDialog').showModal();$('cancelReset').onclick=()=>$('resetDialog').close();$('confirmReset').onclick=()=>{state=blank();drawerFolded=false;drawerSection="cake";activeWorkId=null;viewZoom=1;viewTilt=.72;syncViewControls();history=[];future=[];textSnapshot=null;tool='pipe';lastTool='pipe';cream=COLORS[0][1];resetCut();$('resetDialog').close();renderUI();changed();};
 
   // Every decoration is drawn locally, so the editor and final share image use the same renderer.
   const outlineCache={};
@@ -122,7 +151,9 @@
   function rosette(c,x,y,r,color){c.save();c.translate(x,y);c.shadowColor='#6d48252a';c.shadowBlur=4;c.shadowOffsetY=3;const grad=c.createRadialGradient(-r*.3,-r*.35,1,0,0,r);grad.addColorStop(0,tint(color,15));grad.addColorStop(.7,color);grad.addColorStop(1,tint(color,-24));c.fillStyle=grad;c.beginPath();for(let i=0;i<=90;i++){const a=i/90*Math.PI*2,rr=r*(.86+.14*Math.cos(a*9));i?c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr*.8):c.moveTo(Math.cos(a)*rr,Math.sin(a)*rr*.8);}c.fill();c.shadowColor='transparent';c.strokeStyle='#ffffff65';c.lineWidth=1.4;c.beginPath();for(let i=0;i<=50;i++){const a=i/50*Math.PI*4,rr=r*.68*(1-i/58);const x=Math.cos(a)*rr,y=Math.sin(a)*rr*.8;i?c.lineTo(x,y):c.moveTo(x,y);}c.stroke();c.restore();}
   function drawTopping(c,t,shadow=true){c.save();c.rotate(t.rot||0);const r=t.size||29;c.scale(r/29,r/29);if(shadow){c.shadowColor='#49342235';c.shadowBlur=7;c.shadowOffsetY=5;}
     if(t.kind==='strawberry'){const g=c.createLinearGradient(-16,-28,15,20);g.addColorStop(0,'#e87568');g.addColorStop(.45,'#c94039');g.addColorStop(1,'#8e2527');c.fillStyle=g;c.beginPath();c.moveTo(0,25);c.bezierCurveTo(-9,22,-29,-2,-22,-19);c.bezierCurveTo(-17,-31,15,-33,23,-17);c.bezierCurveTo(31,0,9,24,0,25);c.fill();c.shadowColor='transparent';for(let row=0;row<4;row++){for(let i=0;i<4-row%2;i++){const x=(i-(3-row%2)/2)*9,y=-15+row*10;if(Math.abs(x)<22-row*3)ellipse(c,x,y,1.15,2,'#ffdc9e');}}c.fillStyle='#59774b';for(let i=0;i<5;i++){c.save();c.translate(0,-23);c.rotate((i-2)*.67);c.beginPath();c.moveTo(0,2);c.quadraticCurveTo(-8,-7,0,-14);c.quadraticCurveTo(5,-6,0,2);c.fill();c.restore();}}
-    if(t.kind==='blueberry'){for(const [x,y,r] of [[-11,1,16],[11,6,15],[0,-12,15]]){const g=c.createRadialGradient(x-5,y-6,1,x,y,r);g.addColorStop(0,'#8798b5');g.addColorStop(.6,'#506387');g.addColorStop(1,'#34445f');ellipse(c,x,y,r,r,g);c.shadowColor='transparent';c.fillStyle='#283750';c.beginPath();for(let i=0;i<10;i++){let a=i*Math.PI/5,rr=i%2?3:6;i?c.lineTo(x+Math.cos(a)*rr,y-3+Math.sin(a)*rr):c.moveTo(x+Math.cos(a)*rr,y-3+Math.sin(a)*rr);}c.closePath();c.fill();}}
+    if(t.kind==='blueberry'){for(const side of [-1,1]){
+ c.save();c.rotate(side*.85);c.fillStyle='#94af61';c.beginPath();c.moveTo(0,-9);c.quadraticCurveTo(-20,-24,0,-40);c.quadraticCurveTo(18,-21,0,-9);c.fill();c.restore();
+}for(const [x,y,r] of [[-11,1,16],[11,6,15],[0,-12,15]]){const g=c.createRadialGradient(x-5,y-6,1,x,y,r);g.addColorStop(0,'#a8a6d7');g.addColorStop(.6,'#595993');g.addColorStop(1,'#292954');ellipse(c,x,y,r,r,g);c.shadowColor='transparent';c.fillStyle='#283750';c.beginPath();for(let i=0;i<10;i++){let a=i*Math.PI/5,rr=i%2?3:6;i?c.lineTo(x+Math.cos(a)*rr,y-3+Math.sin(a)*rr):c.moveTo(x+Math.cos(a)*rr,y-3+Math.sin(a)*rr);}c.closePath();c.fill();}}
     if(t.kind==='cherry'){c.shadowColor='transparent';c.strokeStyle='#65704a';c.lineWidth=2.6;c.beginPath();c.moveTo(-14,4);c.quadraticCurveTo(-13,-20,9,-32);c.quadraticCurveTo(7,-12,16,6);c.stroke();for(const [x,y] of [[-14,9],[15,11]]){const g=c.createRadialGradient(x-5,y-7,0,x,y,17);g.addColorStop(0,'#e26c63');g.addColorStop(.4,'#b73940');g.addColorStop(1,'#772631');ellipse(c,x,y,16,17,g);ellipse(c,x-5,y-7,3,2,'#ffdbbcaa');}}
     if(t.kind==='flower'){for(let i=0;i<5;i++){const a=i*Math.PI*2/5;ellipse(c,Math.cos(a)*14,Math.sin(a)*14,12,11,'#fff8e6');}c.shadowColor='transparent';ellipse(c,0,0,9,9,'#dcb35b');ellipse(c,-2,-3,4,3,'#edce83');}
     if(t.kind==='bow'){c.fillStyle='#ae5360';c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-43,-37,-38,29,0,0);c.bezierCurveTo(43,-37,38,29,0,0);c.fill();c.fillStyle='#c36c76';c.beginPath();c.moveTo(-5,1);c.lineTo(-19,34);c.lineTo(-7,28);c.lineTo(0,33);c.lineTo(7,3);c.moveTo(4,1);c.lineTo(23,27);c.lineTo(10,25);c.lineTo(7,32);c.lineTo(-4,3);c.fill();c.shadowColor='transparent';ellipse(c,0,0,7,9,'#d99098');c.strokeStyle='#e5aab0';c.lineWidth=2;c.beginPath();c.moveTo(-7,-3);c.quadraticCurveTo(-28,-18,-24,-2);c.moveTo(7,-3);c.quadraticCurveTo(28,-18,24,-2);c.stroke();}
@@ -130,7 +161,7 @@
 
     if(t.kind==='meringue')creamPeak(c,0,5,23,'#fff4dd');
     if(t.kind==='pearl'){for(const [x,y,r] of [[-13,7,9],[8,10,11],[0,-8,8]]){const g=c.createRadialGradient(x-3,y-4,0,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.55,'#f8e9ce');g.addColorStop(1,'#c1a987');ellipse(c,x,y,r,r,g);}}
-    if(t.kind==='macaron'){ellipse(c,0,10,28,15,'#a889a3');ellipse(c,0,4,28,14,'#fff1dd');ellipse(c,0,-2,29,16,'#c6a7c2');ellipse(c,0,-8,28,15,'#dfc6d8');c.shadowColor='transparent';c.strokeStyle='#f6e6ec';c.lineWidth=2;c.beginPath();c.ellipse(0,-8,23,10,0,Math.PI,Math.PI*2);c.stroke();for(let i=0;i<11;i++)ellipse(c,-24+i*4.8,3,1.4,1.8,'#b897b1');}
+    if(t.kind==='macaron'){ellipse(c,0,10,28,15,'#d67f99');ellipse(c,0,4,28,14,'#fff1dd');ellipse(c,0,-2,29,16,'#ee9fab');const jam=c.createRadialGradient(-10,-18,0,0,-8,29);jam.addColorStop(0,'#ffe0e9');jam.addColorStop(.7,'#ffaabd');jam.addColorStop(1,'#e88da4');ellipse(c,0,-8,28,17,jam);c.shadowColor='transparent';c.strokeStyle='#f6e6ec';c.lineWidth=2;c.beginPath();c.ellipse(0,-8,23,10,0,Math.PI,Math.PI*2);c.stroke();for(let i=0;i<11;i++)ellipse(c,-24+i*4.8,3,1.4,1.8,'#f4adb7');}
     if(t.kind==='rose'){c.shadowColor='transparent';for(let i=8;i>=0;i--){c.save();c.rotate(i*2.4);const r=7+i*2.1;ellipse(c,r*.28,0,r,r*.67,i%2?'#ce8791':'#e8abb2');c.strokeStyle='#f7cbd0';c.lineWidth=1;c.beginPath();c.ellipse(r*.28,0,r*.85,r*.56,0,Math.PI,Math.PI*1.8);c.stroke();c.restore();}ellipse(c,0,0,4,3,'#ae5c6e');}
     if(t.kind==='mint'){c.shadowColor='transparent';for(const side of [-1,1]){c.save();c.rotate(side*.65);c.fillStyle=side<0?'#819b69':'#9eb58b';c.beginPath();c.moveTo(0,20);c.bezierCurveTo(-26,0,-18,-21,0,-29);c.bezierCurveTo(20,-10,22,8,0,20);c.fill();c.strokeStyle='#d0dcb3';c.lineWidth=1.2;c.beginPath();c.moveTo(0,17);c.lineTo(0,-24);for(let y=-12;y<12;y+=8){c.moveTo(0,y+4);c.lineTo(-10,y-4);c.moveTo(0,y+4);c.lineTo(10,y-4);}c.stroke();c.restore();}}
     if(t.kind==='chocolate'){c.rotate(-.22);const g=c.createLinearGradient(-24,-27,24,24);g.addColorStop(0,'#885444');g.addColorStop(1,'#43291f');c.fillStyle=g;c.fillRect(-23,-26,46,49);c.shadowColor='transparent';for(let row=0;row<3;row++)for(let col=0;col<2;col++){c.fillStyle='#946353';c.fillRect(-20+col*22,-23+row*15,19,12);c.fillStyle='#674131';c.fillRect(-18+col*22,-21+row*15,16,9);}}
@@ -221,14 +252,65 @@
     }
     return out;
   }
-  function creamPeak(c,x,y,r,color){
-    c.save();c.translate(x,y);
-    const g=c.createLinearGradient(-r,-r,r,r);g.addColorStop(0,tint(color,10));g.addColorStop(.45,color);g.addColorStop(1,tint(color,-27));
-    c.shadowColor='#79563424';c.shadowBlur=3;c.shadowOffsetY=2;
-    c.beginPath();c.moveTo(-r,r*.35);c.bezierCurveTo(-r*1.1,-r*.2,-r*.3,-r*.5,-r*.1,-r*1.4);c.bezierCurveTo(r*.4,-r*.7,r*1.3,-r*.15,r,r*.35);c.bezierCurveTo(r*.5,r*.8,-r*.5,r*.8,-r,r*.35);c.fillStyle=g;c.fill();
-    c.shadowColor='transparent';c.strokeStyle='#ffffff80';c.lineWidth=1.3;
-    for(const k of [-.5,0,.5]){c.beginPath();c.moveTo(k*r,r*.4);c.quadraticCurveTo(k*r*.4,-r*.25,-r*.1,-r);c.stroke();}c.restore();
+  function swirl(c,x,y,r,color){
+    c.save();c.translate(x,y);c.scale(r/25,r/25);
+    ellipse(c,1,3,25,18,'#65365b28');
+    for(let i=0;i<9;i++){
+      c.save();c.rotate(i*Math.PI*2/9);
+      const g=c.createLinearGradient(-5,-23,7,-5);
+      g.addColorStop(0,tint(color,-32));g.addColorStop(.25,tint(color,14));g.addColorStop(.58,color);g.addColorStop(1,tint(color,-45));
+      c.fillStyle=g;c.beginPath();c.moveTo(-5,1);c.bezierCurveTo(-23,-10,-9,-31,8,-23);c.bezierCurveTo(20,-16,10,-4,-5,1);c.fill();c.restore();
+    }
+    creamPeak(c,0,-2,12,color);c.restore();
   }
+  function baseTrim(c,ring,project,tier,side,color){
+    for(let i=0;i<ring.length;i+=4){
+      const point=ring[i],next=ring[(i+1)%ring.length];
+      if(next.x>=point.x||side&&side*(point.x-1.35*point.y*.66)<0)continue;
+      const p=project(point),q=project(next);
+      c.save();c.translate(p.x,p.y+tier.depth-3);c.rotate(Math.atan2(p.y-q.y,p.x-q.x));
+      for(let j=0;j<4;j++){
+        const y=j*5-8,g=c.createLinearGradient(0,y-5,0,y+5);
+        g.addColorStop(0,tint(color,-15));g.addColorStop(.36,tint(color,22));g.addColorStop(1,tint(color,-35));
+        ellipse(c,Math.sin(j)*2,y,17-j,5,g);
+      }c.restore();
+    }
+  }
+  function sugar(c,x,y,r){
+    const g=c.createRadialGradient(x-r*.34,y-r*.42,0,x,y,r);
+    g.addColorStop(0,'white');g.addColorStop(.4,'#fff5df');g.addColorStop(.85,'#eacbc1');g.addColorStop(1,'#ccaaa3');
+    ellipse(c,x,y,r,r,g);
+  }
+  function creamPeak(c,x,y,r,color){
+    c.save();c.translate(x,y);c.scale(r/20,r/20);
+    ellipse(c,0,6,19,9,'#582b6726');
+    for(let i=0;i<6;i++){
+      const a=i*6-15;
+      const g=c.createLinearGradient(a-6,4,a+6,0);
+      g.addColorStop(0,tint(color,-23));g.addColorStop(.43,tint(color,23));g.addColorStop(.73,tint(color,8));g.addColorStop(1,tint(color,-29));
+      c.beginPath();c.moveTo(-3,-26);
+      c.bezierCurveTo(5,-12,a-8,-12,a-6,4);
+      c.bezierCurveTo(a-6,14,a+6,14,a+6,3);
+      c.bezierCurveTo(a+6,-10,7,-13,-3,-26);
+      c.fillStyle=g;c.fill();
+    }c.restore();
+  }
+  function porcelain(c){
+    c.save();c.shadowColor='#52357040';c.shadowBlur=28;c.shadowOffsetY=16;
+    ellipse(c,360,424,279,155,'#e2cdcd');c.shadowColor='transparent';
+    const g=c.createLinearGradient(0,256,0,572);g.addColorStop(0,'#fffcfa');g.addColorStop(.62,'#fae8e1');g.addColorStop(1,'#fffaf7');
+    ellipse(c,360,411,282,157,g);
+    for(let i=0;i<92;i++){let a=i*Math.PI/46;sugar(c,360+263*Math.cos(a),411+144*Math.sin(a),2.6);}
+    const shade=c.createRadialGradient(0,0,120,0,0,236);shade.addColorStop(0,'#63344d58');shade.addColorStop(1,'#63344d00');
+    c.translate(360,394);c.scale(1,.67);ellipse(c,0,0,237,237,shade);c.restore();
+  }
+
+
+
+
+
+
+
   function renderTier(c,tier,side,offset){
     const tilt=cakeTilt(),points=halfOutline(outline(state.shape),side),project=p=>({x:360+p.x*tier.scale+offset.x,y:tier.y+p.y*tilt*tier.scale+offset.y});
     const projected=points.map(project),colors=FLAVORS[state.flavor],coat=state.coat;
@@ -262,9 +344,10 @@
     const lace=state.lace||'shell',icing=coat||'#fff5df',ring=outline(state.shape);
     if(lace!=='none'){
       // Upright piped cream follows the surface rather than flattening with it.
-      for(let i=0;i<ring.length;i+=10){const p={x:ring[i].x*.92,y:ring[i].y*.92};if(side&&side*(p.x-1.35*p.y*.66)<0)continue;const q=project(p);creamPeak(c,q.x,q.y,15*tier.scale,icing);}
+      baseTrim(c,ring,project,tier,side,icing);
+      for(let i=0;i<ring.length;i+=10){const p={x:ring[i].x*.90,y:ring[i].y*.91};if(side&&side*(p.x-1.35*p.y*.66)<0)continue;const q=project(p);if(lace==='swag'&&[30,90,130].includes(i))swirl(c,q.x,q.y,29*tier.scale,'#fff0db');else creamPeak(c,q.x,q.y,22*tier.scale,icing);}
       if(lace==='swag'){
-        for(let i=0;i<ring.length-16;i+=16){const p=ring[i],q=ring[i+16];if(p.y<0||q.y<0)continue;if(side&&(side*(p.x-1.35*p.y*.66)<0||side*(q.x-1.35*q.y*.66)<0))continue;const a=project(p),b=project(q);c.save();c.strokeStyle=tint(icing,9);c.lineWidth=4*tier.scale;c.lineCap='round';c.beginPath();c.moveTo(a.x,a.y+12);c.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+42*tier.scale,b.x,b.y+12);c.stroke();ellipse(c,a.x,a.y+12,3*tier.scale,3*tier.scale,'#fff9ed');c.restore();}
+        for(let i=0;i<=ring.length-16;i+=16){const p=ring[i],q=ring[i+16];if(p.y<0||q.y<0)continue;if(side&&(side*(p.x-1.35*p.y*.66)<0||side*(q.x-1.35*q.y*.66)<0))continue;const a=project(p),b=project(q);c.save();c.shadowColor='#59376260';c.shadowBlur=4;c.shadowOffsetY=3;c.strokeStyle='#fff3ea';c.lineWidth=6*tier.scale;c.lineCap='round';c.beginPath();c.moveTo(a.x,a.y+12);c.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+42*tier.scale,b.x,b.y+12);c.stroke();c.translate(0,7);c.lineWidth=3;c.stroke();sugar(c,a.x,a.y+5,8);sugar(c,b.x,b.y+5,8);c.restore();}
       }
     }
     if(tier.editable)state.toppings.slice().sort((a,b)=>a.y-b.y).forEach(t=>{
@@ -273,7 +356,7 @@
     });
   }
   function cakeScene(c,split=0){
-    c.save();c.shadowColor='#725b4028';c.shadowBlur=22;c.shadowOffsetY=12;ellipse(c,360,444,277,104,'#ede4d5');c.shadowColor='transparent';ellipse(c,360,435,280,105,'#fffcf5');c.strokeStyle='#e5d9c8';c.lineWidth=1;for(const r of [263,250]){c.beginPath();c.ellipse(360,435,r,r*.35,0,0,Math.PI*2);c.stroke();}c.restore();
+    porcelain(c);
     const tiers=[{y:296,scale:1,depth:cakeDepth(),editable:true}];
     // Render back half of the entire stack before its foreground half.
     for(const side of split>0?[1,-1]:[0]){
@@ -364,7 +447,7 @@
       const r=canvasStage.getBoundingClientRect(),ratio=720/680;
       if(r.width>1&&r.height>1){
         const isCompact=state.step===0&&drawerOpen;
-        const w=Math.min(r.width,r.height*ratio);
+        const w=Math.min(r.width,r.height*ratio)*(state.step===0?1.25:1);
         canvasWrap.style.width=w+'px';canvasWrap.style.height=w/ratio+'px';
       }
       if(performance.now()<fitUntil)fitCanvas();
@@ -539,6 +622,12 @@
   refreshWorks().catch(()=>{$('cabinetCount').textContent='—';});
   syncViewControls();
 
-  activeWorkId=state.workId||null;renderUI();fitCanvas();draw();
-  try{if(state.step===0&&localStorage.getItem('cake-tool-drawer-coach')!=='seen')$('drawerCoach').hidden=false;}catch(_){if(state.step===0)$('drawerCoach').hidden=false;}
+  // A fresh visitor can edit the example. Reset always creates a blank sponge.
+  if(!saved){
+    state=themedState(THEMES.find(t=>t.name==='月光蓝莓'));
+    state.coat='#d6bef0';
+    state.toppings.forEach(t=>{t.size=t.kind==='pearl'?34:39});
+  }
+    activeWorkId=state.workId||null;renderUI();fitCanvas();draw();
+
 })();
