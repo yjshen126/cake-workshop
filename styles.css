@@ -36,3 +36,98 @@ dialog{border:1px solid var(--line);border-radius:22px;background:var(--bg);colo
 body.is-building .canvas-stage{align-items:flex-start}
 
 @supports (padding-bottom: env(safe-area-inset-bottom)){:root{--safe-bottom:calc(18px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}@media(max-width:700px){:root{--safe-bottom:calc(22px + var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px)))}}}
+
+/* Taro atelier */
+body.taro{
+ --bg:#eeeffc;--ink:#504164;--muted:#786989;--accent:#64499d;--line:#dcd0e9;--paper:#fffaff;
+ --header:clamp(54px,8.8dvh,76px);--gap:clamp(9px,3.2vw,22px);
+ --milk:linear-gradient(155deg,#fffefd,#f9f3f8 72%,#efe7f0);
+ --lift:inset 0 2px 2px #fffe,inset 0 -3px 4px #93719833,0 2px 2px #74527640,0 6px 11px #59457424;
+ --lilac:linear-gradient(160deg,#fae5ff,#dfc6fc 75%,#cfb6ef);
+ background:radial-gradient(ellipse at 48% 43%,#fffcff,#eff0fc 55%,#e4e5f7);
+ padding-top:max(8px,env(safe-area-inset-top));font-family:ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif
+}
+.taro button{font-weight:600;transition:transform .16s,filter .16s}
+.taro button:enabled:active{transform:scale(.945);filter:brightness(.96)}
+.taro :focus-visible{outline:2px solid #8965bc;outline-offset:1px}
+.taro .masthead,.taro .view-controls,.taro .tool-drawer.open,.taro .history-tools button,.taro .canvas-tool,.taro .masthead button,.taro .view-controls button,.taro #drawerClose,.taro .drawer-toggle{
+ background:var(--milk);border:1px solid #fff;border-radius:50px;box-shadow:var(--lift);color:var(--ink)
+}
+.taro .masthead{height:calc(var(--header) - 9px);margin:auto;width:min(96%,1060px);padding:0 2%;align-items:center;max-width:1060px}
+.taro .header-note,.taro.is-building #stageCaption,.taro #zoomSlider,.taro .drawer-head b,.taro.drawer-open #drawerToggle,.taro.is-building #prevBtn,.taro.is-building #stepContent{display:none}
+.taro .wordmark{font-weight:750;font-family:inherit;font-size:clamp(16px,5vw,24px);letter-spacing:.02em;margin-right:auto}
+.taro .wordmark svg{width:1.65em;height:1.75em;margin:0 5px 0 0;stroke:none;filter:drop-shadow(0 2px 2px #63334140)}
+.taro .masthead button{margin-left:8px;padding:0 12px;font-size:clamp(12px,3.45vw,15px);height:clamp(32px,4.8dvh,42px);white-space:nowrap}
+.taro .masthead #resetBtn,.taro #drawerClose,.taro .view-controls button,.taro .history-tools button{display:grid;place-items:center;padding:0;color:#685583}
+.taro #resetBtn{aspect-ratio:1}
+.taro #cabinetCount{color:#cb5774}
+.taro .glyph{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
+.taro .workspace{height:calc(100dvh - var(--header) - max(8px,env(safe-area-inset-top)));padding:10px var(--gap) max(14px,env(safe-area-inset-bottom));position:relative}
+.taro .atelier-top{z-index:3}
+.taro.is-building .atelier-top{position:absolute;top:2px;left:6px}
+.taro .inspiration-btn{background:linear-gradient(#fff4fc,#f9d4eb);box-shadow:var(--lift);border:1px solid white;font-size:14px;padding:7px 14px;color:#794970}
+.taro .inspiration-btn span{color:#fc8179;text-shadow:0 1px #fff}
+.taro.is-building .canvas-stage{align-items:center;background:none}
+.taro .canvas-tool.active{background:var(--lilac)}
+.taro .view-controls{flex-basis:clamp(38px,5.6dvh,50px);margin:5px 5px 14px;padding:3px 6px;font-size:clamp(12px,3.4vw,16px);font-weight:600;justify-content:space-evenly}
+.taro .view-controls button{width:clamp(29px,4dvh,39px);height:clamp(29px,4dvh,39px)}
+.taro .view-controls .angle-control{border-left:1px solid #d4bfd5;padding-left:3%;gap:3px}
+.taro input[type=range]{accent-color:#9c78d2}
+.taro .angle-control input{width:clamp(52px,21vw,150px);appearance:none;height:10px;border-radius:8px;background:linear-gradient(90deg,#ae8aed,#e0d8fc);box-shadow:inset 0 2px 3px #69439066}
+.taro .angle-control input::-webkit-slider-thumb{appearance:none;background:radial-gradient(circle at 36% 24%,white,#e7c8ff 44%,#bb9bde);width:21px;height:21px;border-radius:50%;box-shadow:0 2px 4px #693f8666}
+.taro .tool-drawer.open{border-radius:30px;padding:4px 12px 8px;height:clamp(177px,28dvh,255px);max-height:48%;overflow:visible;position:relative;box-shadow:inset 0 0 0 4px #efe4f8,inset 0 5px 7px white,0 5px 10px #59457438}
+.taro .drawer-head{position:relative;flex:0 0 29px;justify-content:center}
+.taro .drawer-head:before{content:"";background:linear-gradient(#fff,#ffa69f);width:40px;height:7px;border:7px solid #faf6fb;border-radius:20px;box-shadow:var(--lift);transform:translateY(-11px)}
+.taro #drawerClose{position:absolute;right:4px;top:0;min-width:32px}
+.taro .drawer-tabs{padding-bottom:4px;flex-basis:38px;margin:0 4px 5px}
+.taro .drawer-tab{font-size:16px;color:var(--ink)}
+.taro .drawer-tab.active,.taro .mode-card.active,.taro .selected{color:#563979;background:var(--lilac)!important;border-color:#ceb1eb!important;border-radius:15px;box-shadow:var(--lift)}
+.taro .drawer-tab.active{border:0;border-radius:22px}
+.taro .drawer-content{padding:3px 5px 10px}
+.taro .drawer-content:has(.shape-options) .field-label{display:none}
+.taro .shape-option{padding:4px 1px;gap:1px}
+.taro .shape-option svg{width:min(100%,clamp(36px,6.3dvh,66px));height:clamp(36px,6.3dvh,66px);stroke:none;filter:drop-shadow(0 4px 3px #69485038)}
+.taro .shape-option small{font-size:clamp(12px,1.75dvh,16px)}
+.taro .flavors{margin:10px 0 4px}
+.taro .flavor{padding:5px 1px}
+.taro .stage-bottom,.taro .step-footer{border:0;margin:0;padding:0}
+.taro .stage-bottom{min-height:0;justify-content:center}
+.taro .drawer-toggle{padding:8px 20px;margin-bottom:6px}
+.taro .history-tools{align-items:center;gap:8px}
+.taro .history-tools button{height:clamp(37px,5.5dvh,51px);width:clamp(47px,14vw,66px);margin:0}
+.taro .history-tools button:disabled{opacity:.55}
+.taro .recipe{overflow:visible}
+.taro .step-footer{flex-basis:auto;min-height:0;gap:8px;margin:clamp(10px,2.2dvh,22px) 8px 5px}
+.taro .step-footer .primary{justify-content:space-evenly;align-items:center;min-width:0;width:54%;height:clamp(44px,6.7dvh,58px);padding:0 10px;font-size:clamp(15px,4vw,20px)}
+.taro .primary{border-radius:40px;color:white;background:linear-gradient(165deg,#a49ae9,#7464ba 55%,#524599);box-shadow:inset 0 3px 4px #ffffff88,inset 0 -4px 5px #37246e80,0 5px 11px #50378144;text-shadow:0 2px 3px #433575}
+.taro #prevBtn{display:flex;gap:6px;align-items:center}
+.taro dialog,.taro .mode-card,.taro .idea{background:#fffaff;color:var(--ink)}
+@media(min-width:701px){
+ .taro.is-building .atelier{display:contents}
+ .taro.is-building .workspace{grid-template-columns:minmax(0,1fr) minmax(330px,38%);grid-template-rows:1fr auto auto;gap:14px}
+ .taro.is-building .canvas-stage{grid-area:1/1/3/2}
+ .taro.is-building .view-controls{grid-area:3/1}
+ .taro.is-building .tool-drawer{grid-area:1/2;align-self:center;max-height:100%;height:min(53dvh,410px)}
+ .taro.is-building .stage-bottom{grid-area:2/2}
+ .taro.is-building .recipe{grid-area:3/2}
+ .taro.is-building .atelier-top{left:28px;top:20px}
+}
+@media(max-height:730px){
+ .taro .drawer-head{flex-basis:24px}
+ .taro .drawer-tabs{flex-basis:32px}
+ .taro .flavors{margin-top:5px}
+ .taro .shape-option svg{height:36px}
+ .taro .view-controls{margin-bottom:9px}
+ .taro .step-footer{margin:10px 0 0}
+}
+@media(max-width:365px){.taro .view-controls>*+*{margin-left:3px}.taro .view-controls .angle-control{padding-left:4px}.taro .masthead button{margin-left:5px;padding:0 8px}.taro .tool-drawer.open{padding-inline:6px}}
+.taro.is-building .canvas-wrap{max-width:none;max-height:none}
+.taro .canvas-stage{overflow:hidden}
+.taro .canvas-tool svg{stroke-linejoin:round;stroke-linecap:round}
+
+.taro.drawer-open .stage-bottom{display:none}
+.taro.is-building .recipe{padding:0}
+.taro .drawer-tabs,.taro .shape-options{touch-action:manipulation}
+.taro .drawer-tab.active{color:#69448c}
+.taro .canvas-tools{right:3px}
+@media(min-width:701px){.taro.is-building .tool-drawer{height:min(42dvh,310px)}.taro .shape-options{margin-block:16px}.taro .flavor{padding:10px 0}}
