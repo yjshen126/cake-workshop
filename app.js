@@ -46,18 +46,15 @@
   function heading(k,title,body){return `<h1>${title}</h1><p class="intro">${body}</p>`;}
   function palette(){return `<div class="palette">${COLORS.map(([n,c])=>`<button class="swatch ${c===cream?'selected':''}" data-color="${c}" aria-label="${n}奶油" aria-pressed="${c===cream}" style="--swatch:${c}"><i></i><small>${n}</small></button>`).join('')}</div>`;}
   const bagIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l2 5-5 8v3h-4v-3L5 8Z"/><path d="M10 19h4v2h-4"/></svg>';
-  // Taro studio controls
+  // Studio controls
   function icon(path){
     return '<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>';
   }
-  function shapePreview(k,p){
-    const color={round:'#ffe4c6',heart:'#ffaabd',flower:'#ffdb8c',cloud:'#fff1e6',square:'#d3e59f'}[k];
-    const id='sponge-'+k;
-    return '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="'+id+'" x2="0.4" y2="1"><stop stop-color="'+tint(color,19)+'"/><stop offset="1" stop-color="'+color+'"/></linearGradient></defs><g transform="scale(1 .78)">'+
-      Array.from({length:10},(_,i)=>'<path transform="translate(0 '+(13-i)+')" fill="'+tint(color,-44+i*3)+'" d="'+p+'"/>').join('')+
-      '<path transform="translate(0 3)" stroke="#ffffffa0" stroke-width=".8" fill="url(#'+id+')" d="'+p+'"/></g></svg>';
-  }
-  document.body.classList.add('taro');
+  const modeIcons={
+    custom:icon('M4 15 16 3q2-2 4 0t0 4L8 19l-6 2zM13 6l5 5M4 15l4 4'),
+    surprise:icon('M12 2Q14 10 22 12Q14 14 12 22Q10 14 2 12Q10 10 12 2Z'),
+    photo:icon('M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM2 16l6-6 6 6 3-3 5 5M17 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0')
+  };
   const historyBar=document.querySelector('.history-tools');
   document.querySelector('.step-footer').prepend(historyBar);
   const paths={
@@ -70,23 +67,28 @@
   for(const [id,path] of Object.entries(paths))$(id).innerHTML=icon(path);
   $('resetView').setAttribute('aria-label','复位视角和缩放');
   $('prevBtn').innerHTML=icon('M20 12H4m7-7-7 7 7 7')+'上一步';
-  document.querySelector('.wordmark svg').outerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="sugar"><stop stop-color="#e39c75"/><stop offset=".4" stop-color="#ffe7c4"/><stop offset="1" stop-color="#ce8059"/></linearGradient></defs><rect x="4" y="16" width="32" height="21" rx="8" fill="url(#sugar)"/><rect x="4" y="24" width="32" height="5" rx="2" fill="#ff9199"/><ellipse cx="20" cy="17" rx="16" ry="7" fill="#fff9eb"/><path d="M14 10Q19-5 26 9Q28 17 20 17T14 10" fill="#ff737e"/><path d="M18 9v1m5-1v1m-3 2v1" stroke="#fff" stroke-width="1.5"/></svg>';
+  $('resetBtn').append('重新做一块');
+  $('resetView').textContent='复位';
+  $('undoBtn').append('撤销');
+  $('redoBtn').append('恢复');
   const eraserIcon=icon('M5 18 3 16q-1-1 0-2L13 3q1-1 2 0l6 5q1 1 0 2L12 20H7Zm2-8 9 6M8 20h13');
 
   let drawerSection='cake',drawerOpen=false,lastTool='pipe';
   function renderCanvasTools(){const box=$('canvasTools');box.innerHTML=state.step===0?`<button class="canvas-tool ${tool==='erase'?'active':''}" data-canvas-tool="erase" aria-label="橡皮擦：擦掉奶油或装饰" title="橡皮擦">${eraserIcon}</button>`:'';}
-  function renderDrawer(){const tabs=[['cake','蛋糕'],['cream','奶油'],['decorate','装饰']];$('drawerTabs').innerHTML=tabs.map(([k,n])=>`<button class="drawer-tab ${drawerSection===k?'active':''}" data-drawer-section="${k}">${n}</button>`).join('');const panel=$('drawerContent');if(drawerSection==='cake')panel.innerHTML=`<div class="field-label">形状</div><div class="shape-options">${Object.entries(SHAPES).map(([k,[n,p]])=>`<button class="shape-option ${k===state.shape?'selected':''}" data-shape="${k}" aria-label="${n}蛋糕胚" aria-pressed="${k===state.shape}">${shapePreview(k,p)}<small>${n}</small></button>`).join('')}</div><div class="field-label">口味</div><div class="flavors">${Object.entries(FLAVORS).map(([k,[n]])=>`<button class="flavor ${k===state.flavor?'selected':''}" data-flavor="${k}">${n}</button>`).join('')}</div>`;if(drawerSection==='cream')panel.innerHTML=`<div class="field-label">奶油颜色</div>${palette()}<div class="tool-options"><button class="tool-option ${tool==='pipe'?'selected':''}" data-tool="pipe">〰 挤奶油</button><button class="tool-option ${tool==='rosette'?'selected':''}" data-tool="rosette">✿ 挤奶油花</button></div><div class="cream-actions"><button id="coatBtn">铺满奶油</button><button id="rimBtn">沿边缘挤花</button></div><label class="tool-line">粗细 <input id="brushSize" aria-label="奶油粗细" type="range" min="12" max="44" value="${size}"></label>`;if(drawerSection==='decorate')panel.innerHTML=`<div class="toppings">${Object.entries(TOPPINGS).map(([k,n])=>`<button class="topping ${tool==='place'&&k===topping?'selected':''}" data-topping="${k}" aria-pressed="${tool==='place'&&k===topping}"><canvas width="96" height="96" data-icon="${k}" aria-hidden="true"></canvas><small>${n}</small></button>`).join('')}</div>`;if(drawerSection==='cream')panel.insertAdjacentHTML('afterbegin',`<div class="field-label">奶油花边</div><div class="design-options"><button data-lace="none" class="${state.lace==='none'?'selected':''}">简约</button><button data-lace="shell" class="${(state.lace||'shell')==='shell'?'selected':''}">贝壳裱花</button><button data-lace="swag" class="${state.lace==='swag'?'selected':''}">复古垂花</button></div>`);panel.querySelectorAll('[data-icon]').forEach(el=>{const c=el.getContext('2d');c.translate(48,54);drawTopping(c,{kind:el.dataset.icon,size:27,rot:0},false);});}
+  function renderDrawer(){const tabs=[['cake','蛋糕'],['cream','奶油'],['decorate','装饰']];$('drawerTabs').innerHTML=tabs.map(([k,n])=>`<button class="drawer-tab ${drawerSection===k?'active':''}" data-drawer-section="${k}">${n}</button>`).join('');const panel=$('drawerContent');if(drawerSection==='cake')panel.innerHTML=`<div class="field-label">形状</div><div class="shape-options">${Object.entries(SHAPES).map(([k,[n,p]])=>`<button class="shape-option ${k===state.shape?'selected':''}" data-shape="${k}" aria-label="${n}蛋糕胚" aria-pressed="${k===state.shape}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${p}"/></svg><small>${n}</small></button>`).join('')}</div><div class="field-label">口味</div><div class="flavors">${Object.entries(FLAVORS).map(([k,[n]])=>`<button class="flavor ${k===state.flavor?'selected':''}" data-flavor="${k}">${n}</button>`).join('')}</div>`;if(drawerSection==='cream')panel.innerHTML=`<div class="field-label">奶油颜色</div>${palette()}<div class="tool-options"><button class="tool-option ${tool==='pipe'?'selected':''}" data-tool="pipe">〰 挤奶油</button><button class="tool-option ${tool==='rosette'?'selected':''}" data-tool="rosette">✿ 挤奶油花</button></div><div class="cream-actions"><button id="coatBtn">铺满奶油</button><button id="rimBtn">沿边缘挤花</button></div><label class="tool-line">粗细 <input id="brushSize" aria-label="奶油粗细" type="range" min="12" max="44" value="${size}"></label>`;if(drawerSection==='decorate')panel.innerHTML=`<div class="toppings">${Object.entries(TOPPINGS).map(([k,n])=>`<button class="topping ${tool==='place'&&k===topping?'selected':''}" data-topping="${k}" aria-pressed="${tool==='place'&&k===topping}"><canvas width="96" height="96" data-icon="${k}" aria-hidden="true"></canvas><small>${n}</small></button>`).join('')}</div>`;if(drawerSection==='cream')panel.insertAdjacentHTML('afterbegin',`<div class="field-label">奶油花边</div><div class="design-options"><button data-lace="none" class="${state.lace==='none'?'selected':''}">简约</button><button data-lace="shell" class="${(state.lace||'shell')==='shell'?'selected':''}">贝壳裱花</button><button data-lace="swag" class="${state.lace==='swag'?'selected':''}">复古垂花</button></div>`);panel.querySelectorAll('[data-icon]').forEach(el=>{const c=el.getContext('2d');c.translate(48,54);drawTopping(c,{kind:el.dataset.icon,size:27,rot:0},false);});}
   function setDrawer(open){drawerOpen=open&&state.step===0;$('toolDrawer').classList.toggle('open',drawerOpen);document.body.classList.toggle('drawer-open',drawerOpen);$('toolDrawer').setAttribute('aria-hidden',String(!drawerOpen));$('drawerToggle').setAttribute('aria-expanded',String(drawerOpen));$('drawerToggle').querySelector('span').textContent=drawerOpen?'⌄':'⌃';if(drawerOpen)dismissCoach();fitUntil=performance.now()+360;fitCanvas();}
   function dismissCoach(){if(!$('drawerCoach').hidden){$('drawerCoach').hidden=true;try{localStorage.setItem('cake-tool-drawer-coach','seen');}catch(_){}}}
   function renderUI(){
     const panel=$('stepContent');
     if(state.step===0)panel.innerHTML='';
-    if(state.step===1){const modes=`<div class="mode-picker" aria-label="选择藏进蛋糕的心意"><button class="mode-card ${state.messageMode==='custom'?'active':''}" data-message-mode="custom"><span class="mode-mark">写</span><span><b>亲手写一句</b></span></button><button class="mode-card ${state.messageMode==='surprise'?'active':''}" data-message-mode="surprise"><span class="mode-mark">抽</span><span><b>抽一句惊喜</b></span></button><button class="mode-card ${state.messageMode==='photo'?'active':''}" data-message-mode="photo"><span class="mode-mark">照</span><span><b>放一张回忆</b><small>把回忆放进去</small></span></button></div>`;const photoPanel=state.photo?`<div class="photo-picker"><img src="${state.photo}" alt="已选择的照片"><div><button id="photoPick" class="secondary">换一张照片</button><button id="removePhoto" class="text-btn">移除照片</button></div></div>`:`<div class="photo-empty"><span>把一张喜欢的照片放进去</span><button id="photoPick" class="secondary">选择一张照片</button></div>`;panel.innerHTML=modes+(state.messageMode==='custom'?`<div class="ideas">${warmQuotes.slice(0,8).map(q=>`<button class="idea" data-idea="${q}">${q}</button>`).join('')}</div><textarea id="message" maxlength="120" placeholder="写下你想说的话"></textarea><div class="message-meta"><span id="messageCount">${state.message.length} / 120</span></div>`:state.messageMode==='surprise'?`<p class="recipe-note">惊喜已经放好了，切开蛋糕时再看。</p>`:state.messageMode==='photo'?`${photoPanel}<input id="photoInput" type="file" accept="image/*" hidden>`:'');if(state.messageMode==='custom')$('message').value=state.message;}
+    if(state.step===1){const modes=`<div class="mode-picker" aria-label="选择藏进蛋糕的心意"><button class="mode-card ${state.messageMode==='custom'?'active':''}" data-message-mode="custom"><span class="mode-mark">${modeIcons.custom}</span><span><b>亲手写一句</b></span></button><button class="mode-card ${state.messageMode==='surprise'?'active':''}" data-message-mode="surprise"><span class="mode-mark">${modeIcons.surprise}</span><span><b>抽一句惊喜</b></span></button><button class="mode-card ${state.messageMode==='photo'?'active':''}" data-message-mode="photo"><span class="mode-mark">${modeIcons.photo}</span><span><b>放一张回忆</b></span></button></div>`;const photoPanel=state.photo?`<div class="photo-picker"><img src="${state.photo}" alt="已选择的照片"><div><button id="photoPick" class="secondary">换一张照片</button><button id="removePhoto" class="text-btn">移除照片</button></div></div>`:`<div class="photo-empty"><span>把一张喜欢的照片放进去</span><button id="photoPick" class="secondary">选择一张照片</button></div>`;panel.innerHTML=modes+(state.messageMode==='custom'?`<div class="ideas">${warmQuotes.slice(0,8).map(q=>`<button class="idea" data-idea="${q}">${q}</button>`).join('')}</div><textarea id="message" maxlength="120" placeholder="写下你想说的话"></textarea><div class="message-meta"><span id="messageCount">${state.message.length} / 120</span></div>`:state.messageMode==='surprise'?`<p class="recipe-note">惊喜已经放好了，切开蛋糕时再看。</p>`:state.messageMode==='photo'?`${photoPanel}<input id="photoInput" type="file" accept="image/*" hidden>`:'');if(state.messageMode==='custom')$('message').value=state.message;}
     if(state.step===2)panel.innerHTML='';
     document.body.classList.toggle('is-building',state.step===0);
     document.body.classList.toggle('is-cutting',state.step===2);
     document.body.classList.toggle('cut-complete',state.step===2&&cutComplete);
-    historyBar.hidden=state.step!==0; setDrawer(state.step===0 && !drawerFolded);
+    historyBar.hidden=state.step===2;
+    const barParent=document.querySelector(state.step===1?'.stage-bottom':'.step-footer');
+    if(historyBar.parentElement!==barParent)barParent.prepend(historyBar); setDrawer(state.step===0 && !drawerFolded);
     if(state.step!==0)$('drawerCoach').hidden=true;
     $('prevBtn').disabled=state.step===0;
     $('drawerToggle').hidden=state.step!==0;
@@ -625,7 +627,7 @@
   // A fresh visitor can edit the example. Reset always creates a blank sponge.
   if(!saved){
     state=themedState(THEMES.find(t=>t.name==='月光蓝莓'));
-    state.coat='#d6bef0';
+    state.coat='#d6cce1';
     state.toppings.forEach(t=>{t.size=t.kind==='pearl'?34:39});
   }
     activeWorkId=state.workId||null;renderUI();fitCanvas();draw();
